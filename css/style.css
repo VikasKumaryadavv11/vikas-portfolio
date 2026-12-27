@@ -34,3 +34,11 @@
 @keyframes profile-ring-spin{to{transform:rotate(360deg)}}
 @keyframes profile-shine{0%,55%{background-position:120% 0}85%,100%{background-position:-120% 0}}
 @media (prefers-reduced-motion:reduce){.profile-photo-wrap,.profile-photo-wrap:before,.profile-photo-wrap:after{animation:none}.profile-frame img{transition:none}}
+
+/* Resume download button animation */
+.resume-download-btn{position:relative;overflow:hidden;animation:resume-pulse 2.4s ease-in-out infinite}
+.resume-download-btn:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:resume-shine 2.8s ease-in-out infinite;pointer-events:none}
+.resume-download-btn span{display:inline-block;animation:resume-bounce 1.6s ease-in-out infinite}
+@keyframes resume-pulse{0%,100%{box-shadow:0 8px 20px rgba(0,0,0,.25)}50%{box-shadow:0 10px 34px rgba(255,210,90,.55)}}
+@keyframes resume-shine{0%{left:-80%}55%,100%{left:130%}}
+@keyframes resume-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}

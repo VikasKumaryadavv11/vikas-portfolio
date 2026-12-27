@@ -15,15 +15,26 @@ document.querySelector('#social-links').innerHTML = Object.entries(PORTFOLIO_CON
 document.querySelector('#year').textContent = new Date().getFullYear();
 document.dispatchEvent(new CustomEvent('portfolio:content-ready'));
 const resumeLinks = [...document.querySelectorAll('[data-resume]')];
-fetch('assets/resume/resume.pdf', { method: 'HEAD' }).then(response => {
-  if (response.ok) return;
-  resumeLinks.forEach(link => {
-    link.removeAttribute('href');
-    link.removeAttribute('target');
-    link.setAttribute('aria-disabled', 'true');
-    link.setAttribute('title', 'Add assets/resume/resume.pdf to enable this link.');
-    link.classList.add('is-unavailable');
+function resumePdfUrl() {
+  const binary = atob(window.RESUME_PDF_BASE64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+}
+resumeLinks.forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    const url = resumePdfUrl();
+    if (link.dataset.resume === 'view') {
+      window.open(url, '_blank', 'noopener');
+    } else {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Vikas-Kumar-Yadav-Resume.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
   });
-}).catch(() => {
-  // File-protocol browsers cannot reliably perform a HEAD request; retain the configured links.
 });
