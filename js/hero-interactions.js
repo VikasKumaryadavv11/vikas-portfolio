@@ -22,14 +22,16 @@
       hero.classList.add('has-parallax');
     }, { passive: true });
 
+    let raf = null;
     const animate = () => {
       x += (targetX - x) * 0.1;
       y += (targetY - y) * 0.1;
       maskStage.style.setProperty('--parallax-x', `translateX(${x}px)`);
       maskStage.style.setProperty('--parallax-y', `translateY(${y}px)`);
-      requestAnimationFrame(animate);
+      raf = Math.abs(targetX - x) > 0.05 || Math.abs(targetY - y) > 0.05
+        ? requestAnimationFrame(animate) : null;
     };
-    animate();
+    hero.addEventListener('pointermove', () => { if (!raf) raf = requestAnimationFrame(animate); }, { passive: true });
   };
 
   // Scroll Indicator Click Handler
@@ -42,9 +44,14 @@
     });
 
     // Hide scroll indicator when user scrolls past hero
+    let ticking = false;
     window.addEventListener(
       'scroll',
       () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+        ticking = false;
         const heroBottom = hero.getBoundingClientRect().bottom;
         if (heroBottom < window.innerHeight * 0.5) {
           scrollIndicator.style.opacity = '0';
@@ -53,17 +60,12 @@
           scrollIndicator.style.opacity = '1';
           scrollIndicator.style.pointerEvents = 'auto';
         }
+        });
       },
       { passive: true }
     );
   }
 
-  const enableScrollParallax = () => {
-    window.addEventListener('scroll', () => {
-      const scrollPercent = (window.scrollY / window.innerHeight) * 100;
-      if (scrollPercent < 120) maskStage.style.setProperty('--scroll-tilt', `${scrollPercent * 0.3}deg`);
-    }, { passive: true });
-  };
 
   const setupCardInteractions = () => {
     document.querySelectorAll('.feature-card').forEach((card) => {
@@ -73,7 +75,6 @@
   };
 
   enableParallax();
-  enableScrollParallax();
   setupCardInteractions();
   window.heroSection = { hero, maskStage, scrollIndicator };
 })();

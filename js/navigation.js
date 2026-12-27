@@ -48,6 +48,8 @@
     .map(link => document.querySelector(link.hash))
     .filter(Boolean);
 
+  let offsets = [];
+  const measure = () => { offsets = sections.map(section => section.offsetTop); };
   const update = () => {
     if (header) {
       header.classList.toggle('scrolled', scrollY > 12);
@@ -58,8 +60,8 @@
     }
 
     let current = sections[0]?.id || '';
-    sections.forEach(section => {
-      if (scrollY >= section.offsetTop - 150) {
+    sections.forEach((section, i) => {
+      if (scrollY >= (offsets[i] ?? section.offsetTop) - 150) {
         current = section.id;
       }
     });
@@ -69,6 +71,13 @@
     });
   };
 
-  addEventListener('scroll', update, { passive: true });
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; update(); });
+  }, { passive: true });
+  addEventListener('resize', () => { measure(); update(); }, { passive: true });
+  measure();
   update();
 })();

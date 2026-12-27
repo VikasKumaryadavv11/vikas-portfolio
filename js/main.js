@@ -21,9 +21,24 @@ function resumePdfUrl() {
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
   return URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
 }
+let resumeLoading = null;
+function loadResumeData() {
+  if (window.RESUME_PDF_BASE64) return Promise.resolve();
+  if (!resumeLoading) {
+    resumeLoading = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'assets/resume/resume-data.js';
+      script.onload = resolve;
+      script.onerror = reject;
+      document.body.appendChild(script);
+    });
+  }
+  return resumeLoading;
+}
 resumeLinks.forEach(link => {
-  link.addEventListener('click', event => {
+  link.addEventListener('click', async event => {
     event.preventDefault();
+    await loadResumeData();
     const url = resumePdfUrl();
     if (link.dataset.resume === 'view') {
       window.open(url, '_blank', 'noopener');
