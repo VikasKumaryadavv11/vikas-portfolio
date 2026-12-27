@@ -21,3 +21,16 @@
 @keyframes contact-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 .contact-form.shake{animation:contact-shake .45s ease}
 @media (prefers-reduced-motion:reduce){.contact-form.shake{animation:none}.contact-form,.form-status{transition:none}}
+
+/* Profile photo — glowing ring, floating, shine, hover zoom */
+.profile-frame{min-height:0;background:transparent;border:0;overflow:visible;padding:14px}
+.profile-frame:after{display:none}
+.profile-photo-wrap{position:relative;width:min(100%,460px);aspect-ratio:1/1;margin:auto;border-radius:50%;padding:6px;animation:profile-float 6s ease-in-out infinite}
+.profile-photo-wrap:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--red),#ffb347,var(--blue),var(--red));animation:profile-ring-spin 7s linear infinite;filter:drop-shadow(0 0 18px rgba(231,55,69,.55)) drop-shadow(0 0 34px rgba(105,184,255,.35))}
+.profile-photo-wrap:after{content:"";position:absolute;inset:6px;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;background-position:120% 0;pointer-events:none;z-index:2;animation:profile-shine 4.5s ease-in-out infinite}
+.profile-frame img{position:relative;z-index:1;width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 28%;border-radius:50%;border:4px solid var(--bg);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 45px rgba(231,55,69,.28);transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.profile-photo-wrap:hover img{transform:scale(1.06)}
+@keyframes profile-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes profile-ring-spin{to{transform:rotate(360deg)}}
+@keyframes profile-shine{0%,55%{background-position:120% 0}85%,100%{background-position:-120% 0}}
+@media (prefers-reduced-motion:reduce){.profile-photo-wrap,.profile-photo-wrap:before,.profile-photo-wrap:after{animation:none}.profile-frame img{transition:none}}
