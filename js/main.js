@@ -1,5 +1,4 @@
 const PORTFOLIO_CONFIG = {
-  social: { github: 'https://github.com/VikasKumaryadavv11', whatsapp: 'https://wa.me/919580411027' },
   projects: [
     { name: 'Khushi Marriage Hall Website', image: 'khushi-marriage-hall.jpg', url: 'https://khushi-marriage-hall-website.vercel.app', description: 'Marriage hall website with photo gallery, wedding packages, guest planner and WhatsApp date booking.', stack: ['HTML', 'CSS', 'JavaScript', 'Vercel'] },
     { name: 'Geeta Palace Website', image: 'geeta-palace.jpg', url: 'https://geeta-palace-website.vercel.app', description: 'Marriage hall and banquet website with gallery, packages, catering menu and date booking enquiry.', stack: ['HTML', 'CSS', 'JavaScript', 'Vercel'] },
@@ -11,6 +10,5 @@ const PORTFOLIO_CONFIG = {
 };
 const projectGrid = document.querySelector('#projects-grid');
 projectGrid.innerHTML = PORTFOLIO_CONFIG.projects.map((project, index) => `<a class="project-card reveal" href="${project.url}" target="_blank" rel="noopener noreferrer" aria-label="Open live website: ${project.name}"><div class="project-image"><img loading="lazy" src="assets/images/projects/${project.image}" alt="${project.name} preview" onerror="this.style.display='none'"><div class="project-placeholder"><small>0${index + 1}</small><span>${project.name}</span></div></div><div class="project-body"><h3>${project.name}</h3><p>${project.description}</p><div class="badges">${project.stack.map(item => `<span>${item}</span>`).join('')}</div><div class="project-links"><span class="project-live-btn">View Live ↗</span></div></div></a>`).join('');
-document.querySelector('#social-links').innerHTML = Object.entries(PORTFOLIO_CONFIG.social).map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('');
 document.querySelector('#year').textContent = new Date().getFullYear();
 document.dispatchEvent(new CustomEvent('portfolio:content-ready'));
